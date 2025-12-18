@@ -283,21 +283,22 @@ def main():
               f"IoU匹配: {matched}/{gt_count}")
         
         # 保存检测结果图片
-        if len(pred_boxes) > 0:
-            output_path = OUTPUT_DIR / img_path.name
-            img_copy = img.copy()
+        output_path = OUTPUT_DIR / img_path.name
+        img_copy = img.copy()
+        
+        # 绘制预测框（红色）
+        for box in pred_boxes:
+            x_min, y_min, x_max, y_max = [int(v) for v in box]
+            cv2.rectangle(img_copy, (x_min, y_min), (x_max, y_max), (0, 0, 255), 2)
+            cv2.putText(img_copy, 'Fall', (x_min, y_min - 10), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
+        
+        # 绘制真实框（绿色）
+        for box in gt_boxes:
+            x_min, y_min, x_max, y_max = [int(v) for v in box]
+            cv2.rectangle(img_copy, (x_min, y_min), (x_max, y_max), (0, 255, 0), 2)
             
-            # 绘制预测框（红色）
-            for box in pred_boxes:
-                x_min, y_min, x_max, y_max = [int(v) for v in box]
-                cv2.rectangle(img_copy, (x_min, y_min), (x_max, y_max), (0, 0, 255), 2)
-                cv2.putText(img_copy, 'Fall', (x_min, y_min - 10), 
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
-            
-            # 绘制真实框（绿色）
-            for box in gt_boxes:
-                x_min, y_min, x_max, y_max = [int(v) for v in box]
-                cv2.rectangle(img_copy, (x_min, y_min), (x_max, y_max), (0, 255, 0), 2)
+        cv2.imwrite(str(output_path), img_copy)
                 cv2.putText(img_copy, 'GT', (x_min, y_min - 30), 
                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
             
