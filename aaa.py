@@ -297,12 +297,9 @@ def main():
         for box in gt_boxes:
             x_min, y_min, x_max, y_max = [int(v) for v in box]
             cv2.rectangle(img_copy, (x_min, y_min), (x_max, y_max), (0, 255, 0), 2)
-            
+            cv2.putText(img_copy, 'GT', (x_min, y_min - 30), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
         cv2.imwrite(str(output_path), img_copy)
-                cv2.putText(img_copy, 'GT', (x_min, y_min - 30), 
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
-            
-            cv2.imwrite(str(output_path), img_copy)
     
     # 计算最终指标
     print("\n" + "=" * 80)
